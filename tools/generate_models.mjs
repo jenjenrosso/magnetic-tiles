@@ -1,0 +1,112 @@
+#!/usr/bin/env node
+/**
+ * Generates and mathematically validates 200+ magnetic tile builds across
+ * 36, 72, 108 (36+72), 144 (72+72), and 180 (2x72+36) piece sets.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { dist, L_TALL, SETS, tileKey } from './catalog/geom.mjs';
+import { ARCHITECTURE_MODELS } from './catalog/architecture.mjs';
+import { VEHICLE_MODELS } from './catalog/vehicles.mjs';
+import { ANIMAL_NATURE_MODELS } from './catalog/animals.mjs';
+import { GEOMETRY_MODELS } from './catalog/geometry.mjs';
+import { PLAY_THEME_MODELS } from './catalog/play_themes.mjs';
+import { EDUCATION_MODELS } from './catalog/education.mjs';
+
+const ALL_MODELS = [
+  ...ARCHITECTURE_MODELS,
+  ...VEHICLE_MODELS,
+  ...ANIMAL_NATURE_MODELS,
+  ...GEOMETRY_MODELS,
+  ...PLAY_THEME_MODELS,
+  ...EDUCATION_MODELS,
+];
+
+const EXPECTED_EDGES = {
+  kare: [1, 1, 1, 1],
+  eskenar: [1, 1, 1],
+  dik: [1, 1, Math.SQRT2],
+  uzun: [1, L_TALL, L_TALL],
+};
+
+const errors = [];
+const ids = new Set();
+const stats = {
+  total: ALL_MODELS.length,
+  byCategory: {},
+  bySet: { s36: 0, s72: 0, s108: 0, s144: 0, s180: 0 },
+  count2D: 0,
+  count3D: 0,
+};
+
+for (const m of ALL_MODELS) {
+  if (ids.has(m.id)) errors.push(`Duplicate model id: ${m.id}`);
+  ids.add(m.id);
+
+  if (!m.steps || m.steps.length === 0) errors.push(`${m.id}: empty steps`);
+
+  const counts = { kare: 0, eskenar: 0, dik: 0, uzun: 0 };
+  const seenTiles = new Set();
+
+  m.steps.forEach((step, si) => {
+    if (!step.tiles || step.tiles.length === 0) {
+      errors.push(`${m.id} step ${si + 1}: empty tiles`);
+    }
+    step.tiles.forEach((t, ti) => {
+      counts[t.type]++;
+      const expected = EXPECTED_EDGES[t.type];
+      if (!expected) {
+        errors.push(`${m.id} step ${si + 1}: unknown type ${t.type}`);
+        return;
+      }
+      if (t.pts.length !== expected.length) {
+        errors.push(`${m.id} step ${si + 1} tile ${ti}: expected ${expected.length} vertices, got ${t.pts.length}`);
+        return;
+      }
+      const edges = [];
+      for (let i = 0; i < t.pts.length; i++) {
+        edges.push(dist(t.pts[i], t.pts[(i + 1) % t.pts.length]));
+      }
+      edges.sort((a, b) => a - b);
+      const expSorted = [...expected].sort((a, b) => a - b);
+      for (let i = 0; i < edges.length; i++) {
+        if (Math.abs(edges[i] - expSorted[i]) > 0.035) {
+          errors.push(
+            `${m.id} step ${si + 1} tile ${ti} (${t.type}): edge ${edges[i].toFixed(3)} != expected ${expSorted[i].toFixed(3)}`
+          );
+        }
+      }
+      const key = tileKey(t);
+      if (seenTiles.has(key)) {
+        errors.push(`${m.id} step ${si + 1} tile ${ti}: overlapping tile ${key}`);
+      }
+      seenTiles.add(key);
+    });
+  });
+
+  const fits = (inv) => Object.keys(counts).every((k) => counts[k] <= inv[k]);
+  if (!fits(SETS.s180)) {
+    errors.push(`${m.id}: exceeds 180-piece set! counts=${JSON.stringify(counts)}`);
+  }
+
+  stats.byCategory[m.category] = (stats.byCategory[m.category] || 0) + 1;
+  if (m.is2D) stats.count2D++; else stats.count3D++;
+  for (const [k, inv] of Object.entries(SETS)) {
+    if (fits(inv)) stats.bySet[k]++;
+  }
+}
+
+if (errors.length > 0) {
+  console.error(`VALIDATION FAILED (${errors.length} errors):\n` + errors.slice(0, 40).join('\n'));
+  process.exit(1);
+}
+
+const outPath = path.resolve(process.cwd(), 'app/src/main/assets/models.json');
+fs.mkdirSync(path.dirname(outPath), { recursive: true });
+fs.writeFileSync(outPath, JSON.stringify({ version: 2, unitCm: 7.5, models: ALL_MODELS }));
+
+const sizeKb = (fs.statSync(outPath).size / 1024).toFixed(1);
+console.log(`SUCCESS: Generated & validated ${ALL_MODELS.length} models -> ${outPath} (${sizeKb} KB)`);
+console.log('By category:', stats.byCategory);
+console.log('3D vs 2D:', { '3D': stats.count3D, '2D': stats.count2D });
+console.log('Buildable per set:', stats.bySet);

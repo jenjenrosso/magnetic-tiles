@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mıknatıs Atölyesi — 40 Model Önizleyici</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 24px; background: #F6F8FC; color: #1F2A44; }
+    h1 { margin: 0 0 6px; }
+    p { margin: 0 0 18px; color: #5A6782; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .card { background: #fff; border-radius: 16px; padding: 12px; box-shadow: 0 4px 14px rgba(31,42,68,.08); }
+    .top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .name { font-weight: 800; font-size: 16px; }
+    .badge { font-size: 11px; font-weight: 700; background: #EEF2F8; color: #4A5875; padding: 2px 8px; border-radius: 999px; }
+    .meta { font-size: 12px; color: #5A6782; margin: 4px 0 6px; }
+    .stage { height: 170px; cursor: grab; }
+  </style>
+</head>
+<body>
+  <h1>Mıknatıs Atölyesi — Model Kataloğu Önizleyici</h1>
+  <p><code>npx serve .</code> ile çalıştırıp <code>/tools/preview.html</code> adresini açın. Her model <code>app/src/main/assets/models.json</code> dosyasından canlı çizilir.</p>
+  <div id="grid" class="grid">Yükleniyor...</div>
+  <script>
+    const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],
+      mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+      cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+      nrm=a=>{const l=Math.hypot(...a);return l?mul(a,1/l):[0,1,0];};
+    const LIGHT=nrm([0.35,1,0.55]), PHI=0.52;
+    const hex2=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+    const shade=(h,k)=>{const [r,g,b]=hex2(h).map(v=>Math.max(0,Math.min(255,Math.round(k>1?v+(255-v)*(k-1):v*k))));return `rgb(${r},${g},${b})`;};
+
+    function render(m, theta=0.62, w=200, h=165){
+      const tiles=m.steps.flatMap(s=>s.tiles);
+      let mn=[1e9,1e9,1e9], mx=[-1e9,-1e9,-1e9];
+      tiles.forEach(t=>t.pts.forEach(p=>{for(let i=0;i<3;i++){mn[i]=Math.min(mn[i],p[i]);mx[i]=Math.max(mx[i],p[i]);}}));
+      const c=mul(add(mn,mx),.5);
+      let R=0.5; tiles.forEach(t=>t.pts.forEach(p=>R=Math.max(R,Math.hypot(...sub(p,c)))));
+      const sc=Math.min(w,h)/(2*R*1.12), ct=Math.cos(theta), st=Math.sin(theta), cp=Math.cos(PHI), sp=Math.sin(PHI);
+      const P=p=>{const q=sub(p,c),x1=q[0]*ct-q[2]*st,z1=q[0]*st+q[2]*ct;return [w/2+x1*sc,h/2+(-q[1]*cp+z1*sp)*sc,z1*cp+q[1]*sp];};
+      const drawn=tiles.map(t=>{const pp=t.pts.map(P);return {t,pp,d:pp.reduce((a,p)=>a+p[2],0)/pp.length};}).sort((a,b)=>a.d-b.d);
+      const sw=Math.max(.8,sc*.018), pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+      let out='';
+      drawn.forEach(({t,pp})=>{
+        const n=nrm(cross(sub(t.pts[1],t.pts[0]),sub(t.pts[2],t.pts[0]))), k=.84+.26*Math.abs(dot(n,LIGHT));
+        const cen=[pp.reduce((a,p)=>a+p[0],0)/pp.length,pp.reduce((a,p)=>a+p[1],0)/pp.length];
+        const ins=t.type==='kare'?.78:t.type==='uzun'?.72:.65;
+        const inner=pp.map(p=>[cen[0]+(p[0]-cen[0])*ins,cen[1]+(p[1]-cen[1])*ins]);
+        const dark=shade(t.color,.62);
+        out+=`<path d="M${pts(pp)}Z M${pts(inner)}Z" fill-rule="evenodd" fill="${shade(t.color,k*.96)}" fill-opacity=".93" stroke="${dark}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+        out+=`<polygon points="${pts(inner)}" fill="${shade(t.color,k*1.12)}" fill-opacity=".42"/>`;
+      });
+      return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%">${out}</svg>`;
+    }
+
+    fetch('../app/src/main/assets/models.json').then(r=>r.json()).then(data=>{
+      const grid=document.getElementById('grid');
+      grid.innerHTML='';
+      data.models.forEach(m=>{
+        const total=m.steps.reduce((a,s)=>a+s.tiles.length,0);
+        const card=document.createElement('div');
+        card.className='card';
+        card.innerHTML=`<div class="top"><span class="name">${m.nameTr}</span><span class="badge">${total} Parça</span></div><div class="meta">Seviye ${m.level} · ${m.steps.length} adım · ${m.category}</div><div class="stage">${render(m)}</div>`;
+        let th=0.62, x0=null;
+        const st=card.querySelector('.stage');
+        st.onpointerdown=e=>{x0=e.clientX;st.setPointerCapture(e.pointerId);};
+        st.onpointermove=e=>{if(x0===null)return;th+=(e.clientX-x0)*0.015;x0=e.clientX;st.innerHTML=render(m,th);};
+        st.onpointerup=st.onpointercancel=()=>{x0=null;};
+        grid.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>
