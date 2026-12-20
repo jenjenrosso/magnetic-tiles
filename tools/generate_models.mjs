@@ -12,6 +12,7 @@ import { ANIMAL_NATURE_MODELS } from './catalog/animals.mjs';
 import { GEOMETRY_MODELS } from './catalog/geometry.mjs';
 import { PLAY_THEME_MODELS } from './catalog/play_themes.mjs';
 import { EDUCATION_MODELS } from './catalog/education.mjs';
+import { EXPANSION_72_MODELS } from './catalog/expansion_72_all.mjs';
 
 const ALL_MODELS = [
   ...ARCHITECTURE_MODELS,
@@ -20,6 +21,7 @@ const ALL_MODELS = [
   ...GEOMETRY_MODELS,
   ...PLAY_THEME_MODELS,
   ...EDUCATION_MODELS,
+  ...EXPANSION_72_MODELS,
 ];
 
 const EXPECTED_EDGES = {
@@ -94,6 +96,19 @@ for (const m of ALL_MODELS) {
   for (const [k, inv] of Object.entries(SETS)) {
     if (fits(inv)) stats.bySet[k]++;
   }
+}
+
+// Explicit inventory guard for every new 72-piece expansion design.
+for (const m of EXPANSION_72_MODELS) {
+  const counts = { kare: 0, eskenar: 0, dik: 0, uzun: 0 };
+  for (const s of m.steps) for (const t of s.tiles) counts[t.type]++;
+  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  for (const [k, inv] of Object.entries(SETS.s72)) {
+    if (counts[k] > inv) {
+      errors.push(`${m.id}: 72'lik set sınırını aşıyor — ${k} ${counts[k]}/${inv}`);
+    }
+  }
+  if (total > 72) errors.push(`${m.id}: 72'lik set sınırını aşıyor — toplam ${total}/72`);
 }
 
 if (errors.length > 0) {
