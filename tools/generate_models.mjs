@@ -123,7 +123,18 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-const validModels = ALL_MODELS.filter((m) => validateModelConnectivity(m).isClean);
+const LEVEL_MAP = { kolay: 1, orta: 2, zor: 3 };
+const normalizeModel = (m) => ({
+  ...m,
+  level: typeof m.level === 'number' ? m.level : (LEVEL_MAP[m.level] ?? 1),
+  steps: m.steps.map((s) => ({
+    tr: s.tr ?? s.labelTr ?? '',
+    en: s.en ?? s.labelEn ?? '',
+    tiles: s.tiles,
+  })),
+});
+
+const validModels = ALL_MODELS.filter((m) => validateModelConnectivity(m).isClean).map(normalizeModel);
 const excludedCount = ALL_MODELS.length - validModels.length;
 
 const outPath = path.resolve(process.cwd(), 'app/src/main/assets/models.json');
