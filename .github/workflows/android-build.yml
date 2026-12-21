@@ -46,19 +46,19 @@ jobs:
       - name: Rename build outputs
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/PolySnap-debug.apk
-          cp app/build/outputs/bundle/release/app-release.aab dist/PolySnap-release-unsigned.aab
+          cp app/build/outputs/apk/debug/app-debug.apk dist/MagnyIdeas-debug.apk
+          cp app/build/outputs/bundle/release/app-release.aab dist/MagnyIdeas-release-unsigned.aab
 
-      - name: Upload PolySnap Debug APK
+      - name: Upload Magny Ideas Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: PolySnap-debug-APK
-          path: dist/PolySnap-debug.apk
+          name: MagnyIdeas-debug-APK
+          path: dist/MagnyIdeas-debug.apk
           retention-days: 30
 
-      - name: Upload PolySnap Release AAB
+      - name: Upload Magny Ideas Release AAB
         uses: actions/upload-artifact@v4
         with:
-          name: PolySnap-release-AAB
-          path: dist/PolySnap-release-unsigned.aab
+          name: MagnyIdeas-release-AAB
+          path: dist/MagnyIdeas-release-unsigned.aab
           retention-days: 30

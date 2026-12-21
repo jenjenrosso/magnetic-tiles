@@ -130,9 +130,9 @@ fun CatalogScreen(
                     )
                     Text(
                         text = if (lang == AppLanguage.TR) {
-                            "PolySnap · ${filtered.size} tasarım · ${activePreset.title(lang)}"
+                            "Magny Ideas · ${filtered.size} tasarım · ${activePreset.title(lang)}"
                         } else {
-                            "PolySnap · ${filtered.size} builds · ${activePreset.title(lang)}"
+                            "Magny Ideas · ${filtered.size} builds · ${activePreset.title(lang)}"
                         },
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -141,7 +141,7 @@ fun CatalogScreen(
                 }
                 Image(
                     painter = painterResource(id = R.drawable.polysnap_mascot),
-                    contentDescription = "PolySnap",
+                    contentDescription = "Magny Ideas",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .size(48.dp)

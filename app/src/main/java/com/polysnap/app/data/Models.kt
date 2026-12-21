@@ -206,8 +206,8 @@ object Achievements {
             emoji = "🌟",
             titleTr = "İlk Yapı",
             titleEn = "First Build",
-            descTr = "İlk PolySnap modelini tamamla.",
-            descEn = "Complete your very first PolySnap build.",
+            descTr = "İlk Magny Ideas modelini tamamla.",
+            descEn = "Complete your very first Magny Ideas build.",
             target = 1,
             progress = { ids, _ -> ids.size }
         ),
@@ -274,8 +274,8 @@ object Achievements {
         Achievement(
             id = "grand_master",
             emoji = "👑",
-            titleTr = "PolySnap Efsanesi",
-            titleEn = "PolySnap Legend",
+            titleTr = "Magny Ideas Efsanesi",
+            titleEn = "Magny Ideas Legend",
             descTr = "50 farklı model tamamlayarak tacı kazan!",
             descEn = "Complete 50 unique models to earn the crown!",
             target = 50,
