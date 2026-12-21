@@ -33,7 +33,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -77,7 +81,10 @@ fun CatalogScreen(
     onOpenPartsTab: () -> Unit,
     onSelectModel: (BuildModel) -> Unit
 ) {
-    val filtered = remember(models, searchQuery, categoryFilter, levelFilter, onlyFitting, activeInventory, favorites, lang) {
+    var dimFilter by rememberSaveable { mutableStateOf(0) } // 0 = All, 1 = 3D, 2 = 2D
+    var carAddonOnly by rememberSaveable { mutableStateOf(false) }
+
+    val filtered = remember(models, searchQuery, categoryFilter, levelFilter, dimFilter, carAddonOnly, onlyFitting, activeInventory, favorites, lang) {
         val q = searchQuery.trim().lowercase()
         models.filter { m ->
             val matchesCat = categoryFilter == ModelCategory.ALL || m.category == categoryFilter.id
@@ -86,11 +93,17 @@ fun CatalogScreen(
                 4 -> m.id in favorites
                 else -> m.level == levelFilter
             }
+            val matchesDim = when (dimFilter) {
+                1 -> !m.is2D
+                2 -> m.is2D
+                else -> true
+            }
+            val matchesCarAddon = !carAddonOnly || m.id.startsWith("mc_")
             val matchesQuery = q.isEmpty() ||
                 m.nameTr.lowercase().contains(q) ||
                 m.nameEn.lowercase().contains(q)
             val matchesSet = !onlyFitting || activeInventory.fits(m.requiredInventory())
-            matchesCat && matchesLevel && matchesQuery && matchesSet
+            matchesCat && matchesLevel && matchesDim && matchesCarAddon && matchesQuery && matchesSet
         }
     }
 
@@ -231,6 +244,21 @@ fun CatalogScreen(
                         onClick = { onLevelFilterChange(lvl) }
                     )
                 }
+                FilterChipPill(
+                    label = "3D",
+                    selected = dimFilter == 1,
+                    onClick = { dimFilter = if (dimFilter == 1) 0 else 1 }
+                )
+                FilterChipPill(
+                    label = "2D",
+                    selected = dimFilter == 2,
+                    onClick = { dimFilter = if (dimFilter == 2) 0 else 2 }
+                )
+                FilterChipPill(
+                    label = if (lang == AppLanguage.TR) "🚗 Araba Eklentisi" else "🚗 Car Add-on",
+                    selected = carAddonOnly,
+                    onClick = { carAddonOnly = !carAddonOnly }
+                )
                 PieceBadge(
                     text = "${activePreset.shortTitle(lang)} ${if (lang == AppLanguage.TR) "Parça" else "pcs"}",
                     modifier = Modifier.clickable(onClick = onOpenPartsTab)
