@@ -18,6 +18,7 @@ import { EXPANSION_CAR_MODELS } from './catalog/expansion_cars.mjs';
 import { EXPANSION_72_CLEAN_MODELS } from './catalog/expansion_72_clean.mjs';
 import { EXPANSION_WINDOW_MOSAICS } from './catalog/expansion_window_mosaics.mjs';
 import { EXPANSION_FRIDGE_MOSAICS } from './catalog/expansion_fridge_mosaics.mjs';
+import { EXPANSION_WINDOW_THEMES } from './catalog/expansion_window_themes.mjs';
 import { validateModelConnectivity } from './validate_connections.mjs';
 
 const ALL_MODELS = [
@@ -33,6 +34,7 @@ const ALL_MODELS = [
   ...EXPANSION_72_CLEAN_MODELS,
   ...EXPANSION_WINDOW_MOSAICS,
   ...EXPANSION_FRIDGE_MOSAICS,
+  ...EXPANSION_WINDOW_THEMES,
 ];
 
 const EXPECTED_EDGES = {
