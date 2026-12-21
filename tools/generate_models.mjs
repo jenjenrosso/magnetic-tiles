@@ -23,6 +23,7 @@ import { EXPANSION_HARD_3D_MODELS } from './catalog/expansion_hard_3d.mjs';
 import { EXPANSION_HARD_72_CARS } from './catalog/expansion_hard_72_cars.mjs';
 import { EXPANSION_REAL_VEHICLES } from './catalog/expansion_real_vehicles.mjs';
 import { EXPANSION_KIDS_ICONS } from './catalog/expansion_kids_icons.mjs';
+import { EXPANSION_MASTERPIECES } from './catalog/expansion_masterpieces.mjs';
 import { validateModelConnectivity } from './validate_connections.mjs';
 
 const ALL_MODELS = [
@@ -43,6 +44,7 @@ const ALL_MODELS = [
   ...EXPANSION_HARD_72_CARS,
   ...EXPANSION_REAL_VEHICLES,
   ...EXPANSION_KIDS_ICONS,
+  ...EXPANSION_MASTERPIECES,
 ];
 
 const EXPECTED_EDGES = {
