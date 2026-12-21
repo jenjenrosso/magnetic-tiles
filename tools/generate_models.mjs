@@ -13,6 +13,7 @@ import { GEOMETRY_MODELS } from './catalog/geometry.mjs';
 import { PLAY_THEME_MODELS } from './catalog/play_themes.mjs';
 import { EDUCATION_MODELS } from './catalog/education.mjs';
 import { EXPANSION_72_MODELS } from './catalog/expansion_72_all.mjs';
+import { validateModelConnectivity } from './validate_connections.mjs';
 
 const ALL_MODELS = [
   ...ARCHITECTURE_MODELS,
@@ -116,12 +117,17 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
+const validModels = ALL_MODELS.filter((m) => validateModelConnectivity(m).isClean);
+const excludedCount = ALL_MODELS.length - validModels.length;
+
 const outPath = path.resolve(process.cwd(), 'app/src/main/assets/models.json');
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
-fs.writeFileSync(outPath, JSON.stringify({ version: 2, unitCm: 7.5, models: ALL_MODELS }));
+fs.writeFileSync(outPath, JSON.stringify({ version: 2, unitCm: 7.5, models: validModels }));
 
 const sizeKb = (fs.statSync(outPath).size / 1024).toFixed(1);
-console.log(`SUCCESS: Generated & validated ${ALL_MODELS.length} models -> ${outPath} (${sizeKb} KB)`);
-console.log('By category:', stats.byCategory);
-console.log('3D vs 2D:', { '3D': stats.count3D, '2D': stats.count2D });
-console.log('Buildable per set:', stats.bySet);
+console.log(
+  `SUCCESS: Generated & validated ${validModels.length} clean models (${excludedCount} excluded for invalid connectivity) -> ${outPath} (${sizeKb} KB)`
+);
+console.log('By category (all):', stats.byCategory);
+console.log('3D vs 2D (all):', { '3D': stats.count3D, '2D': stats.count2D });
+console.log('Buildable per set (all):', stats.bySet);
