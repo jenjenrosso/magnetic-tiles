@@ -274,7 +274,7 @@ object GeometryEngine {
                 }
             }
 
-            val bodyArgb = parseHexColor(pair[0].color)
+            val bodyArgb = parseHexColor(pair[0].colorHex)
             val bodyStroke = shadeArgb(bodyArgb, 0.58f, 1f)
             val bumperArgb = shadeArgb(bodyArgb, 0.78f, 1f)
 
