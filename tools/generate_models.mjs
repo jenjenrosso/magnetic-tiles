@@ -15,6 +15,7 @@ import { EDUCATION_MODELS } from './catalog/education.mjs';
 import { EXPANSION_72_MODELS } from './catalog/expansion_72_all.mjs';
 import { EXPANSION_CLEAN_MODELS } from './catalog/expansion_clean.mjs';
 import { EXPANSION_CAR_MODELS } from './catalog/expansion_cars.mjs';
+import { EXPANSION_72_CLEAN_MODELS } from './catalog/expansion_72_clean.mjs';
 import { validateModelConnectivity } from './validate_connections.mjs';
 
 const ALL_MODELS = [
@@ -27,6 +28,7 @@ const ALL_MODELS = [
   ...EXPANSION_72_MODELS,
   ...EXPANSION_CLEAN_MODELS,
   ...EXPANSION_CAR_MODELS,
+  ...EXPANSION_72_CLEAN_MODELS,
 ];
 
 const EXPECTED_EDGES = {
