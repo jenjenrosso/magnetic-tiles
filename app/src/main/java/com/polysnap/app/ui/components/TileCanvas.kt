@@ -84,6 +84,16 @@ fun ModelCanvas(
             )
             if (tiles.isEmpty()) return@Canvas
 
+            val carParts = GeometryEngine.projectCarBases(
+                model = model,
+                theta = theta,
+                phi = phi,
+                width = size.width,
+                height = size.height,
+                paddingFactor = paddingFactor,
+                yOffsetPx = yOffset
+            )
+
             val strokeW = max(1.2f, scale * 0.018f)
 
             // Soft ground shadow ellipse beneath lowest projected vertex
@@ -92,6 +102,11 @@ fun ModelCanvas(
                 var maxY = 0f
                 for (t in tiles) {
                     for (p in t.screenPts) {
+                        if (p.y > maxY) maxY = p.y
+                    }
+                }
+                for (cp in carParts) {
+                    for (p in cp.screenPts) {
                         if (p.y > maxY) maxY = p.y
                     }
                 }
@@ -105,9 +120,32 @@ fun ModelCanvas(
                 )
             }
 
-            // Draw back-to-front translucent tiles
-            for (tile in tiles) {
-                drawMagneticTile(tile, strokeW)
+            // Depth-merge 3D wheeled car base(s) and translucent magnetic tiles back-to-front
+            var ci = 0
+            var ti = 0
+            while (ci < carParts.size || ti < tiles.size) {
+                val drawCar = ci < carParts.size &&
+                    (ti >= tiles.size || carParts[ci].avgDepth <= tiles[ti].avgDepth)
+                if (drawCar) {
+                    val part = carParts[ci++]
+                    if (part.screenPts.size >= 3) {
+                        val path = Path().apply {
+                            moveTo(part.screenPts[0].x, part.screenPts[0].y)
+                            for (i in 1 until part.screenPts.size) {
+                                lineTo(part.screenPts[i].x, part.screenPts[i].y)
+                            }
+                            close()
+                        }
+                        drawPath(path = path, color = Color(part.fillArgb))
+                        drawPath(
+                            path = path,
+                            color = Color(part.strokeArgb),
+                            style = Stroke(width = strokeW * part.strokeScale, join = StrokeJoin.Round)
+                        )
+                    }
+                } else {
+                    drawMagneticTile(tiles[ti++], strokeW)
+                }
             }
 
             // Golden highlight glow on newly placed pieces in step-by-step mode
