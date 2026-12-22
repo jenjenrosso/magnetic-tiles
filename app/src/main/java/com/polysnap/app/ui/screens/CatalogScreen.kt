@@ -173,7 +173,7 @@ fun CatalogScreen(
                 Box(modifier = Modifier.weight(1f)) {
                     if (searchQuery.isEmpty()) {
                         Text(
-                            text = if (lang == AppLanguage.TR) "200+ tasarım içinde ara..." else "Search 200+ builds...",
+                            text = if (lang == AppLanguage.TR) "${models.size} tasarım içinde ara..." else "Search ${models.size} builds...",
                             fontSize = 15.sp,
                             color = AppColors.InkSoft
                         )

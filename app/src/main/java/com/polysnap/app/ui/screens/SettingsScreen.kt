@@ -203,9 +203,9 @@ fun SettingsScreen(
                     ) {
                         Text(
                             text = if (lang == AppLanguage.TR) {
-                                "✓ Magny Ideas — %100 Çevrimdışı ve Reklamsız\n• İnternet izni yok, hiçbir kişisel veri toplanmaz.\n• Reklam, takipçi SDK ve uygulama içi satın alma içermez.\n• 7,5 cm standart manyetik karo setleriyle (36, 72, 108, 144, 180 parça) uyumlu bağımsız 400+ tasarım rehberidir."
+                                "✓ Magny Ideas — %100 Çevrimdışı ve Reklamsız\n• İnternet izni yok, hiçbir kişisel veri toplanmaz.\n• Reklam, takipçi SDK ve uygulama içi satın alma içermez.\n• 7,5 cm standart manyetik karo setleriyle (36, 72, 108, 144, 180 parça) uyumlu bağımsız 500 tasarım rehberidir."
                             } else {
-                                "✓ Magny Ideas — 100% Offline & Ad-Free\n• No internet permission and zero personal data collected.\n• No ads, no tracking SDKs, no in-app purchases.\n• Independent 400+ build guide compatible with standard 7.5 cm magnetic tile sets (36, 72, 108, 144, 180 pcs)."
+                                "✓ Magny Ideas — 100% Offline & Ad-Free\n• No internet permission and zero personal data collected.\n• No ads, no tracking SDKs, no in-app purchases.\n• Independent 500 build guide compatible with standard 7.5 cm magnetic tile sets (36, 72, 108, 144, 180 pcs)."
                             },
                             fontSize = 12.sp,
                             color = AppColors.FitOkText,

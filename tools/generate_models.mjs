@@ -25,9 +25,11 @@ import { EXPANSION_REAL_VEHICLES } from './catalog/expansion_real_vehicles.mjs';
 import { EXPANSION_KIDS_ICONS } from './catalog/expansion_kids_icons.mjs';
 import { EXPANSION_MASTERPIECES } from './catalog/expansion_masterpieces.mjs';
 import { EXPANSION_TRACKS_SCULPTURES } from './catalog/expansion_tracks_sculptures.mjs';
+import { EXPANSION_POLYHEDRAL_DECOR } from './catalog/expansion_polyhedral_decor.mjs';
 import { validateModelConnectivity } from './validate_connections.mjs';
 
 const ALL_MODELS = [
+  ...EXPANSION_POLYHEDRAL_DECOR,
   ...ARCHITECTURE_MODELS,
   ...VEHICLE_MODELS,
   ...ANIMAL_NATURE_MODELS,
