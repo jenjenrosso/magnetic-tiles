@@ -56,17 +56,33 @@ function pointInPolygonInterior(p, pts, tol = EPS) {
   return true;
 }
 
+function segmentPiercesFace(p0, p1, pts, tol = EPS) {
+  const n = norm(cross(sub(pts[1], pts[0]), sub(pts[2], pts[0])));
+  if (len(n) < 0.5) return false;
+  const d0 = dot(sub(p0, pts[0]), n);
+  const d1 = dot(sub(p1, pts[0]), n);
+  if (!((d0 > 0.04 && d1 < -0.04) || (d0 < -0.04 && d1 > 0.04))) return false;
+  const t = d0 / (d0 - d1);
+  const hit = [p0[0] + t * (p1[0] - p0[0]), p0[1] + t * (p1[1] - p0[1]), p0[2] + t * (p1[2] - p0[2])];
+  return pointInPolygonInterior(hit, pts, tol);
+}
+
 export function validateModelConnectivity(m) {
   const tiles = m.steps.flatMap((s) => s.tiles);
   const n = tiles.length;
   const adj = Array.from({ length: n }, () => new Set());
   let faceMiddleHits = 0;
   let edgeMidHits = 0;
+  let pierceHits = 0;
 
   for (let i = 0; i < n; i++) {
     const edgesI = getEdges(tiles[i].pts);
+    const nI = norm(cross(sub(tiles[i].pts[1], tiles[i].pts[0]), sub(tiles[i].pts[2], tiles[i].pts[0])));
+    const isHorizI = Math.abs(nI[1]) > 0.95;
     for (let j = i + 1; j < n; j++) {
       const edgesJ = getEdges(tiles[j].pts);
+      const nJ = norm(cross(sub(tiles[j].pts[1], tiles[j].pts[0]), sub(tiles[j].pts[2], tiles[j].pts[0])));
+      const isHorizJ = Math.abs(nJ[1]) > 0.95;
       let sharedEdge = false;
       for (const ei of edgesI) {
         for (const ej of edgesJ) {
@@ -88,11 +104,27 @@ export function validateModelConnectivity(m) {
       for (const p of tiles[j].pts) {
         if (pointInPolygonInterior(p, tiles[i].pts)) faceMiddleHits++;
       }
+      const tsJ = isHorizJ ? [0.5] : [0.25, 0.5, 0.75];
       for (const ei of edgesI) {
-        if (pointInPolygonInterior(mid(ei[0], ei[1]), tiles[j].pts)) faceMiddleHits++;
+        for (const ts of tsJ) {
+          const pt = [ei[0][0] + ts * (ei[1][0] - ei[0][0]), ei[0][1] + ts * (ei[1][1] - ei[0][1]), ei[0][2] + ts * (ei[1][2] - ei[0][2])];
+          if (pointInPolygonInterior(pt, tiles[j].pts)) {
+            faceMiddleHits++;
+            break;
+          }
+        }
+        if (segmentPiercesFace(ei[0], ei[1], tiles[j].pts)) pierceHits++;
       }
+      const tsI = isHorizI ? [0.5] : [0.25, 0.5, 0.75];
       for (const ej of edgesJ) {
-        if (pointInPolygonInterior(mid(ej[0], ej[1]), tiles[i].pts)) faceMiddleHits++;
+        for (const ts of tsI) {
+          const pt = [ej[0][0] + ts * (ej[1][0] - ej[0][0]), ej[0][1] + ts * (ej[1][1] - ej[0][1]), ej[0][2] + ts * (ej[1][2] - ej[0][2])];
+          if (pointInPolygonInterior(pt, tiles[i].pts)) {
+            faceMiddleHits++;
+            break;
+          }
+        }
+        if (segmentPiercesFace(ej[0], ej[1], tiles[i].pts)) pierceHits++;
       }
 
       if (!sharedEdge) {
@@ -140,7 +172,8 @@ export function validateModelConnectivity(m) {
     isolatedTiles,
     faceMiddleHits,
     edgeMidHits,
-    isClean: components <= 1 && faceMiddleHits === 0 && edgeMidHits === 0,
+    pierceHits,
+    isClean: components <= 1 && faceMiddleHits === 0 && edgeMidHits === 0 && pierceHits === 0,
   };
 }
 
@@ -164,17 +197,19 @@ if (isMain) {
       clean: list.filter((r) => r.isClean).length,
       invalid: list.filter((r) => !r.isClean).length,
       faceMiddle: list.filter((r) => r.faceMiddleHits > 0).length,
+      pierce: list.filter((r) => r.pierceHits > 0).length,
       disconnected: list.filter((r) => r.components > 1).length,
       tJunction: list.filter((r) => r.edgeMidHits > 0).length,
       isolated: list.filter((r) => r.isolatedTiles > 0).length,
     };
   };
 
-  console.log('Original 208:', bySource('original'));
+  console.log('Original + packs:', bySource('original'));
   console.log('Expansion 100:', bySource('expansion72'));
   console.log(`Total invalid: ${invalid.length}/${results.length}`);
 
   if (strict && invalid.length > 0) {
+    console.log('Invalid IDs:', invalid.map((r) => `${r.id}(mid=${r.faceMiddleHits},pierce=${r.pierceHits},tj=${r.edgeMidHits},comp=${r.components})`).join(', '));
     process.exit(1);
   }
 }

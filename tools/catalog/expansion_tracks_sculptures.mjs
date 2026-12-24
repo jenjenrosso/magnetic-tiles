@@ -580,7 +580,7 @@ export const EXPANSION_TRACKS_SCULPTURES = [
             ...box(0, 1, 0, [C.y, C.o, C.y, C.o], true, false),
             ...box(1, 0, 0, [C.y, C.o, C.y, C.o], false, true),
             ...box(1, 1, 0, [C.y, C.o, C.y, C.o], true, false),
-            ...pyrCapY(1, 2, 0, H_TALL_PYR, 'uzun', C.o),
+            ...coneX(2, 1, 0, 1, H_TALL_PYR, 'uzun', C.o),
           ],
         },
         {
@@ -713,9 +713,11 @@ export const EXPANSION_TRACKS_SCULPTURES = [
           tr: 'Şato Duvarları & Yan Kuleler',
           en: 'Castle Walls & Side Towers',
           tiles: [
+            ...box(-1, 0, 0, [C.k, C.p, C.k, C.p], true, true),
             ...box(0, 0, 0, [C.p, C.k, C.p, C.k], false, true),
             ...box(1, 0, 0, [C.b, C.t, C.b, C.t], false, true),
             ...box(2, 0, 0, [C.p, C.k, C.p, C.k], false, true),
+            ...box(3, 0, 0, [C.k, C.p, C.k, C.p], true, true),
             ...box(0, 1, 0, [C.p, C.k, C.p, C.k], true, false),
             ...box(1, 1, 0, [C.b, C.t, C.b, C.t], true, false),
             ...box(2, 1, 0, [C.p, C.k, C.p, C.k], true, false),
@@ -726,8 +728,8 @@ export const EXPANSION_TRACKS_SCULPTURES = [
           en: 'Hex Rose Window & Spires',
           tiles: [
             ...hex.tiles,
-            ...pyrCapY(0, 2, 0, H_TALL_PYR, 'uzun', C.k),
-            ...pyrCapY(2, 2, 0, H_TALL_PYR, 'uzun', C.k),
+            ...pyrCapY(-1, 1, 0, H_TALL_PYR, 'uzun', C.k),
+            ...pyrCapY(3, 1, 0, H_TALL_PYR, 'uzun', C.k),
           ],
         },
       ]

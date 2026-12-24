@@ -90,11 +90,11 @@ export const ARCHITECTURE_MODELS = [
         ...rectWalls(0, 0, 0, 2, 2, C.r, C.p, { openFront: true }),
       ] },
       { tr: 'Tavanı 4 kareyle kapat.', en: 'Add a 4-square flat roof.', tiles: floorGrid(0, 1, 0, 2, 2, C.b, C.t) },
-      { tr: 'Ön tarafa 2 dik üçgen destekle güneşlik tenteyi tak!', en: 'Attach a front awning supported by 2 right triangles!', tiles: [
-        tri('dik', [0, 1, 2], [0, 2, 2], [0, 1, 3], C.r),
-        tri('dik', [2, 1, 2], [2, 2, 2], [2, 1, 3], C.r),
-        sq([0, 1, 2], X, [0, H_EQ_2D, 0.5], C.k),
-        sq([1, 1, 2], X, [0, H_EQ_2D, 0.5], C.y),
+      { tr: 'Ön tarafa 2 dik üçgen destekle düz güneşlik tenteyi tak!', en: 'Attach a flat front awning supported by 2 right-triangle brackets!', tiles: [
+        tri('dik', [0, 1, 2], [0, 0, 2], [0, 1, 3], C.r),
+        tri('dik', [2, 1, 2], [2, 0, 2], [2, 1, 3], C.r),
+        sq([0, 1, 2], X, Z, C.k),
+        sq([1, 1, 2], X, Z, C.y),
       ] },
     ]),
 
@@ -273,11 +273,11 @@ export const ARCHITECTURE_MODELS = [
         ...tube(0, 0, 0, C.y), ...tube(0, 1, 0, C.o), ...tube(0, 2, 0, C.r),
       ] },
       { tr: 'Üstüne 4 eşkenar üçgenle çatı ekle.', en: 'Cap the tower with 4 equilateral triangles.', tiles: pyr(0, 3, 0, 'eskenar', C.p) },
-      { tr: 'Ön yüze merkezden dışa açılan 4 uzun üçgen pervane kanadı tak!', en: 'Attach 4 tall-triangle blades radiating from the front!', tiles: [
-        tri('uzun', [0, 2, 1], [1, 2, 1], [0.5, 2 + H_TALL_2D, 1], C.b),
-        tri('uzun', [0, 2, 1], [1, 2, 1], [0.5, 2 - H_TALL_2D, 1], C.b),
-        tri('uzun', [0, 1.5, 1], [0, 2.5, 1], [-H_TALL_2D, 2, 1], C.t),
-        tri('uzun', [1, 1.5, 1], [1, 2.5, 1], [1 + H_TALL_2D, 2, 1], C.t),
+      { tr: '3. katın 4 üst kenarına dışa açılan 4 uzun üçgen pervane kanadı tak!', en: 'Attach 4 tall-triangle blades flaring outward from the 4 top edges!', tiles: [
+        tri('uzun', [0, 3, 0], [1, 3, 0], [0.5, 3, -H_TALL_2D], C.b),
+        tri('uzun', [0, 3, 1], [1, 3, 1], [0.5, 3, 1 + H_TALL_2D], C.b),
+        tri('uzun', [0, 3, 0], [0, 3, 1], [-H_TALL_2D, 3, 0.5], C.t),
+        tri('uzun', [1, 3, 0], [1, 3, 1], [1 + H_TALL_2D, 3, 0.5], C.t),
       ] },
     ]),
 
@@ -326,12 +326,12 @@ export const ARCHITECTURE_MODELS = [
     'Geniş kemerli peron çatısı ve saatli giriş kulesi.',
     'A wide covered train platform with an entrance clock tower.',
     (() => {
-      const g = gableX(0, 1, 0, 3, [C.y, C.y], [C.b, C.t]);
+      const g = gableX(0, 1, 0, 2, [C.y, C.y], [C.b, C.t]);
       return [
         { tr: '3×1 peron zemini ve arka duvarı kur (önü trenler için açık).', en: 'Lay a 3-square platform and back wall (open front for trains).', tiles: [
           ...floorGrid(0, 0, 0, 3, 1, C.y), ...rectWalls(0, 0, 0, 3, 1, C.b, C.p, { openFront: true }),
         ] },
-        { tr: 'Peron üstüne beşik çatı yerleştir.', en: 'Add the pitched canopy roof over the platform.', tiles: g.all },
+        { tr: 'Peron üstüne beşik çatı ve düz geçiş çatısı yerleştir.', en: 'Add the pitched canopy roof and flat connector deck over the platform.', tiles: [...g.ends, ...g.back, ...g.front, sq([2, 1, 0], X, Z, C.b)] },
         { tr: 'Sağ tarafa 3 katlı saat kulesi ve sivri çatı ekle!', en: 'Build a 3-story clock tower with spire on the right!', tiles: [
           ...tube(3, 0, 0, C.r), ...tube(3, 1, 0, C.y), ...tube(3, 2, 0, C.r),
           ...pyr(3, 3, 0, 'uzun', C.p),
@@ -385,10 +385,9 @@ export const ARCHITECTURE_MODELS = [
       return [
         { tr: 'Sol evin duvarlarını ve çatısını kur.', en: 'Build the left cottage walls and roof.', tiles: [...rectWalls(0, 0, 0, 2, 1, C.y, C.o), ...g1.all] },
         { tr: '1 kare bahçe bırakıp sağ evi kur.', en: 'Leave a 1-square garden and build the right cottage.', tiles: [...rectWalls(3, 0, 0, 2, 1, C.g, C.p), ...g2.all] },
-        { tr: 'Ortaya bahçe zemini, arka çit ve çiçek kemeri ekle.', en: 'Connect them with a garden floor, fence, and arch.', tiles: [
+        { tr: 'Ortaya bahçe zemini, arka çit ve ön kemer kapısını ekle.', en: 'Connect them with a garden floor, fence, and front arch.', tiles: [
           sq([2, 0, 0], X, Z, C.g), sq([2, 0, 0], X, Y, C.p),
           tri('eskenar', [2, 1, 0], [3, 1, 0], [2.5, 1 + H_EQ_2D, 0], C.y),
-          tri('eskenar', [2, 1, 1], [3, 1, 1], [2.5, 1 + H_EQ_2D, 1], C.y),
         ] },
       ];
     })()),
@@ -447,29 +446,29 @@ export const ARCHITECTURE_MODELS = [
         ...floorGrid(-1, 4, 0, 5, 1, C.y, C.o),
         sq([-1, 3, 0], X, Y, C.r), sq([-1, 3, 1], X, Y, C.r), sq([-1, 3, 0], Z, Y, C.r),
       ] },
-      { tr: 'Üst tepeye 4 eşkenar üçgen halat kulesi ve uca yük kancası ekle.', en: 'Add the top pyramid apex and hanging hook triangle.', tiles: [
+      { tr: 'Üst tepeye 4 eşkenar üçgen halat kulesi ve ön kenara yük kancası ekle.', en: 'Add the top pyramid apex and hanging hook triangle on the front edge.', tiles: [
         ...pyr(0, 4, 0, 'eskenar', C.r),
-        tri('uzun', [3, 4, 0.5], [4, 4, 0.5], [3.5, 4 - H_TALL_2D, 0.5], C.b),
+        tri('uzun', [3, 4, 1], [4, 4, 1], [3.5, 4 - H_TALL_2D, 1], C.b),
       ] },
     ]),
 
   // 29. Standing Ferris Wheel (72)
   M('donme_dolap', 'Lunapark Dönme Dolabı', 'Ferris Wheel', 3, false,
-    'İki sağlam A-ayak üzerinde dik duran renkli altıgen lunapark tekeri!',
-    'A colorful hexagonal Ferris wheel standing upright on twin A-frame legs!',
+    'Altıgen çember üzerinde renkli kabinleri olan dik lunapark dönme dolabı!',
+    'A colorful upright hexagonal Ferris wheel resting firmly on its base!',
     (() => {
-      const cy = 2.1;
-      const V = Array.from({ length: 6 }, (_, i) => [Math.cos((i * Math.PI) / 3), cy + Math.sin((i * Math.PI) / 3), 0.5]);
-      const spokes = Array.from({ length: 6 }, (_, i) => tri('eskenar', [0, cy, 0.5], V[i], V[(i + 1) % 6], PAL[i]));
+      const cy = 1.0 + H_EQ_2D;
+      const V = Array.from({ length: 6 }, (_, i) => [0.5 + Math.cos((i * Math.PI) / 3), cy + Math.sin((i * Math.PI) / 3), 0]);
+      // Bottom flat edge of hexagon lies at y = 1.0 from x = 0 to x = 1
+      const spokes = Array.from({ length: 6 }, (_, i) => tri('eskenar', [0.5, cy, 0], V[i], V[(i + 1) % 6], PAL[i]));
       const cabins = Array.from({ length: 6 }, (_, i) => {
         const a = V[i], b = V[(i + 1) % 6], e = sub(b, a);
         return sq(a, e, [0, 0, 1], PAL[(i + 2) % 6]);
       });
       return [
-        { tr: 'Ön ve arka ayakları 2\'şer dik üçgen + taban kareyle kur.', en: 'Build front and back A-frame stands.', tiles: [
-          sq([-1, 0, 0], X, Z, C.b), sq([0, 0, 0], X, Z, C.b), sq([1, 0, 0], X, Z, C.b),
-          tri('uzun', [-0.5, 0, 0], [0.5, 0, 0], [0, H_TALL_2D, 0], C.r),
-          tri('uzun', [-0.5, 0, 1], [0.5, 0, 1], [0, H_TALL_2D, 1], C.r),
+        { tr: 'Sağlam taban kutusu için 3 kareyi yan yana diz ve ortaya kaide kur.', en: 'Lay a sturdy 3-square base and build the central support cube.', tiles: [
+          ...floorGrid(-1, 0, 0, 3, 1, C.b, C.t),
+          ...tube(0, 0, 0, C.r),
         ] },
         { tr: '6 eşkenar üçgeni dik birleştirerek dönme dolap tekerini oluştur.', en: 'Join 6 equilateral triangles upright into the wheel hub.', tiles: spokes },
         { tr: 'Tekerin 6 kenarına renkli yolcu kabinlerini tak!', en: 'Attach 6 colorful passenger cabins around the rim!', tiles: cabins },
@@ -498,12 +497,12 @@ export const ARCHITECTURE_MODELS = [
     'Boğaz\'ın ortasındaki minik ada üzerinde yükselen Kız Kulesi!',
     'Istanbul\'s Maiden\'s Tower rising from its tiny Bosphorus island!',
     [
-      { tr: 'Mavi deniz adası için 3×2 kare taban diz.', en: 'Lay a 3×2 turquoise island base.', tiles: floorGrid(0, 0, 0, 3, 2, C.b, C.t) },
+      { tr: 'Mavi deniz adası için 4×2 kare taban diz.', en: 'Lay a 4×2 turquoise island base.', tiles: floorGrid(0, 0, 0, 4, 2, C.b, C.t) },
       { tr: 'Ada ortasına 2×2 alt hisar duvarlarını ve terası kur.', en: 'Build the 2×2 lower fortress walls and terrace.', tiles: [
-        ...rectWalls(0.5, 0, 0, 2, 2, C.y, C.o), ...floorGrid(0.5, 1, 0, 2, 2, C.y),
+        ...rectWalls(1, 0, 0, 2, 2, C.y, C.o), ...floorGrid(1, 1, 0, 2, 2, C.y),
       ] },
-      { tr: 'Ortaya 2 katlı kule gövdesi ve 4 uzun üçgenle kubbe çatıyı ekle!', en: 'Raise the 2-story central tower and 4-tall-triangle spire!', tiles: [
-        ...tube(1, 1, 0.5, C.r), ...tube(1, 2, 0.5, C.y), ...pyr(1, 3, 0.5, 'uzun', C.p),
+      { tr: 'Terasın üstüne 2 katlı kule gövdesi ve 4 uzun üçgenle kubbe çatıyı ekle!', en: 'Raise the 2-story tower and 4-tall-triangle spire on the terrace!', tiles: [
+        ...tube(1.5, 1, 0.5, C.r), ...tube(1.5, 2, 0.5, C.y), ...pyr(1.5, 3, 0.5, 'uzun', C.p),
       ] },
     ]),
 
@@ -533,10 +532,13 @@ export const ARCHITECTURE_MODELS = [
         sq([0, 2, 0], X, Z, C.y), ...tube(0, 2, 0, C.o), ...tube(0, 3, 0, C.b),
       ] },
       { tr: 'Tepeye 4 uzun üçgenle Gotik kule çatısını tak.', en: 'Crown the clock face with 4 tall spire triangles.', tiles: pyr(0, 4, 0, 'uzun', C.p) },
-      { tr: 'Sağ yanına 2 karelik parlamento binasını ve beşik çatısını ekle.', en: 'Attach the 2-square parliament hall on the right.', tiles: [
-        ...rectWalls(1, 0, 0, 2, 1, C.y, C.o, { openLeft: true }),
-        ...gableX(1, 1, 0, 2, [C.r, C.r], [C.p, C.b]).all,
-      ] },
+      { tr: 'Sağ yanına 2 karelik parlamento binasını, düz geçiş ve beşik çatısını ekle.', en: 'Attach the 2-square parliament hall with flat connector and gable pavilion on the right.', tiles: (() => {
+        const g = gableX(2, 1, 0, 1, [C.r, C.r], [C.p, C.b]);
+        return [
+          ...rectWalls(1, 0, 0, 2, 1, C.y, C.o, { openLeft: true }),
+          sq([1, 1, 0], X, Z, C.b), ...g.ends, ...g.back, ...g.front,
+        ];
+      })() },
     ]),
 
   // 34. Japanese Pagoda (108)
@@ -601,9 +603,9 @@ export const ARCHITECTURE_MODELS = [
       { tr: 'Zirveye 1×1 tapınak odası ve piramit çatıyı ekle.', en: 'Crown the summit with the 1×1 temple and roof.', tiles: [
         ...tube(1.5, 2, 1.5, C.r), ...pyr(1.5, 3, 1.5, 'eskenar', C.y),
       ] },
-      { tr: '4 cepheye dik üçgen merdiven korkulukları yerleştir!', en: 'Add right-triangle grand staircase rails on all sides!', tiles: [
-        tri('dik', [1.5, 0, 4], [1.5, 1, 4], [1.5, 0, 5], C.r), tri('dik', [2.5, 0, 4], [2.5, 1, 4], [2.5, 0, 5], C.r),
-        tri('dik', [1.5, 0, 0], [1.5, 1, 0], [1.5, 0, -1], C.r), tri('dik', [2.5, 0, 0], [2.5, 1, 0], [2.5, 0, -1], C.r),
+      { tr: 'Ön ve arka cephelere dik üçgen merdiven korkulukları yerleştir!', en: 'Add right-triangle grand staircase rails aligned to the front and back seams!', tiles: [
+        tri('dik', [1, 0, 4], [1, 1, 4], [1, 0, 5], C.r), tri('dik', [3, 0, 4], [3, 1, 4], [3, 0, 5], C.r),
+        tri('dik', [1, 0, 0], [1, 1, 0], [1, 0, -1], C.r), tri('dik', [3, 0, 0], [3, 1, 0], [3, 0, -1], C.r),
       ] },
     ]),
 
@@ -633,10 +635,11 @@ export const ARCHITECTURE_MODELS = [
     'Büyük ahır, yüksek tahıl silosu ve hayvan ağılı tek bir çiftlikte!',
     'A barn, tall grain silo, and fenced animal corral all in one farm!',
     (() => {
-      const g = gableX(0, 1, 0, 3, [C.y, C.y], [C.r, C.o]);
+      const g = gableX(0, 1, 0, 2, [C.y, C.y], [C.r, C.o]);
       return [
-        { tr: '3 karelik büyük kırmızı ahırı ve çatısını kur.', en: 'Build the 3-square red barn and pitched roof.', tiles: [
-          ...floorGrid(0, 0, 0, 3, 1, C.g), ...rectWalls(0, 0, 0, 3, 1, C.r, C.o, { doorX: 1 }), ...g.all,
+        { tr: '3 karelik büyük kırmızı ahırı, beşik çatısını ve düz geçiş çatısını kur.', en: 'Build the 3-square red barn, pitched roof, and flat connector deck.', tiles: [
+          ...floorGrid(0, 0, 0, 3, 1, C.g), ...rectWalls(0, 0, 0, 3, 1, C.r, C.o, { doorX: 1 }),
+          ...g.ends, ...g.back, ...g.front, sq([2, 1, 0], X, Z, C.r),
         ] },
         { tr: 'Sağ yanına 3 katlı yüksek tahıl silosunu kur.', en: 'Raise a 3-story grain silo on the right.', tiles: [
           ...tube(3, 0, 0, C.b), ...tube(3, 1, 0, C.t), ...tube(3, 2, 0, C.b), ...pyr(3, 3, 0, 'uzun', C.y),
@@ -763,8 +766,8 @@ export const ARCHITECTURE_MODELS = [
         ...rectWalls(1.5, 0, 1.5, 2, 2, C.t, C.b), ...rectWalls(1.5, 1, 1.5, 2, 2, C.b, C.t),
         ...floorGrid(1.5, 2, 1.5, 2, 2, C.y),
       ] },
-      { tr: 'Merkez sarayın üstüne altıgen ana kubbeyi kur!', en: 'Build the grand hexagonal central dome on top!', tiles: [
-        ...polyWalls(6, 2.5, 2, 2.5, C.p, C.b), ...polyCone(6, 2.5, 3, 2.5, 'uzun', C.y, C.o),
+      { tr: 'Merkez sarayın üstüne yüksek merkez kubbe kulesini kur!', en: 'Build the soaring central dome tower on top!', tiles: [
+        ...tube(2, 2, 2, C.p), ...pyr(2, 3, 2, 'uzun', C.y),
       ] },
       { tr: '4 minare tepesine eşkenar kubbeler ve ön bahçeye mavi havuz ekle!', en: 'Cap all 4 minarets and lay the blue reflecting pool!', tiles: [
         ...pyr(0, 2, 0, 'eskenar', C.o), ...pyr(4, 2, 0, 'eskenar', C.o),
@@ -783,7 +786,7 @@ export const ARCHITECTURE_MODELS = [
       { tr: '3. katı 6 kareyle yükselt.', en: 'Add a 6-square 3rd tier along the tall side.', tiles: polyWalls(10, 0, 2, 0, C.r, C.o, 0, [0, 1, 2, 9]) },
       { tr: 'Arena zeminini ve üst kenar kemer üçgenlerini ekle.', en: 'Lay the arena floor and crown the rim with triangles.', tiles: [
         ...floorGrid(-1, 0, -1, 2, 2, C.g, C.y),
-        ...polyVerts(10, 0, 2, 0).slice(2, 9).map((v, i, arr) =>
+        ...polyVerts(10, 0, 3, 0).slice(3, 9).map((v, i, arr) =>
           i < arr.length - 1 ? tri('eskenar', v, arr[i + 1], add(mul(add(v, arr[i + 1]), 0.5), [0, H_EQ_2D, 0]), C.y) : null
         ).filter(Boolean),
       ] },

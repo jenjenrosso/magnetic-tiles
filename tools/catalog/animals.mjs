@@ -24,9 +24,9 @@ export const ANIMAL_NATURE_MODELS = [
       ] },
       { tr: 'Ortaya kafa küpünü, anten üçgenini ve 2 kol kanadını ekle!', en: 'Add the head cube, antenna triangle, and 2 right-triangle arms!', tiles: [
         ...tube(1, 2, 0, C.g), sq([1, 3, 0], X, Z, C.g),
-        tri('eskenar', [1, 3, 0.5], [2, 3, 0.5], [1.5, 3 + H_EQ_2D, 0.5], C.y),
-        tri('dik', [0, 2, 0.5], [0, 1, 0.5], [-1, 1, 0.5], C.o),
-        tri('dik', [3, 2, 0.5], [3, 1, 0.5], [4, 1, 0.5], C.o),
+        tri('eskenar', [1, 3, 1], [2, 3, 1], [1.5, 3 + H_EQ_2D, 1], C.y),
+        tri('dik', [0, 2, 1], [0, 1, 1], [-1, 1, 1], C.o),
+        tri('dik', [3, 2, 1], [3, 1, 1], [4, 1, 1], C.o),
       ] },
     ]),
 
@@ -39,9 +39,9 @@ export const ANIMAL_NATURE_MODELS = [
         ...tube(0, 0, 0, C.b), ...tube(0, 1, 0, C.p), sq([0, 2, 0], X, Z, C.p),
       ] },
       { tr: 'İki yana dik üçgen kanatlar, öne turuncu gaga ve ayak ekle!', en: 'Attach side flippers, orange beak, and feet!', tiles: [
-        tri('dik', [0, 1, 0.5], [0, 2, 0.5], [-1, 1, 0.5], C.b),
-        tri('dik', [1, 1, 0.5], [1, 2, 0.5], [2, 1, 0.5], C.b),
-        tri('eskenar', [0, 1.5, 1], [1, 1.5, 1], [0.5, 1.5, 1 + H_EQ_2D], C.o),
+        tri('dik', [0, 1, 1], [0, 2, 1], [-1, 1, 1], C.b),
+        tri('dik', [1, 1, 1], [1, 2, 1], [2, 1, 1], C.b),
+        tri('eskenar', [0, 1, 1], [1, 1, 1], [0.5, 1, 1 + H_EQ_2D], C.o),
         tri('eskenar', [0, 0, 1], [1, 0, 1], [0.5, 0, 1 + H_EQ_2D], C.y),
       ] },
     ]),
@@ -60,7 +60,7 @@ export const ANIMAL_NATURE_MODELS = [
       { tr: 'İki kulak üçgeni ve arkaya dik kuyruk ekle!', en: 'Add 2 triangular ears and an upright tail!', tiles: [
         tri('eskenar', [1, 2, 0], [2, 2, 0], [1.5, 2 + H_EQ_2D, 0], C.r),
         tri('eskenar', [1, 2, 1], [2, 2, 1], [1.5, 2 + H_EQ_2D, 1], C.r),
-        tri('dik', [0, 1, 0.5], [1, 1, 0.5], [0, 2, 0.5], C.y),
+        tri('dik', [0, 1, 0], [1, 1, 0], [0, 2, 0], C.y),
       ] },
     ]),
 
@@ -100,8 +100,8 @@ export const ANIMAL_NATURE_MODELS = [
         ...tube(0.5, 1, 0.5, C.b), sq([0.5, 2, 0.5], X, Z, C.r), ...pyr(0.5, 2, 0.5, 'eskenar', C.r),
       ] },
       { tr: 'İki yana dal kollar ve öne turuncu havuç burun ekle!', en: 'Add twig arms and a pointy orange carrot nose!', tiles: [
-        tri('dik', [0, 1, 1], [0, 2, 1], [-1, 1, 1], C.o), tri('dik', [2, 1, 1], [2, 2, 1], [3, 1, 1], C.o),
-        tri('eskenar', [0.5, 1.5, 1.5], [1.5, 1.5, 1.5], [1, 1.5, 1.5 + H_EQ_2D], C.o),
+        tri('dik', [0, 0, 0], [0, 1, 0], [-1, 1, 0], C.o), tri('dik', [2, 0, 0], [2, 1, 0], [3, 1, 0], C.o),
+        tri('eskenar', [0.5, 2, 1.5], [1.5, 2, 1.5], [1, 2, 1.5 + H_EQ_2D], C.o),
       ] },
     ]),
 
@@ -150,7 +150,7 @@ export const ANIMAL_NATURE_MODELS = [
     [
       { tr: '2 karelik gövdeyi ve kuyruk üçgenini kur.', en: 'Build the 2-square body and pointed tail.', tiles: [
         ...floorGrid(0, 0, 0, 2, 1, C.t), ...rectWalls(0, 0, 0, 2, 1, C.b, C.t), ...floorGrid(0, 1, 0, 2, 1, C.b),
-        tri('dik', [0, 1, 0.5], [1, 1, 0.5], [0, 2, 0.5], C.t),
+        tri('dik', [0, 1, 0], [0, 1, 1], [0, 2, 0], C.t),
       ] },
       { tr: 'Öne 2 katlı zarif boyun ve turuncu gagayı çık.', en: 'Raise the 2-story neck and orange beak.', tiles: [
         ...tube(1, 1, 0, C.t), ...tube(1, 2, 0, C.b), sq([1, 3, 0], X, Z, C.b),
@@ -195,7 +195,7 @@ export const ANIMAL_NATURE_MODELS = [
       ] },
       { tr: 'Öne kafa küpü, iki yana dev kulaklar ve hortum ekle!', en: 'Add the head cube, big square ears, and trunk!', tiles: [
         ...tube(2, 2, 0, C.b), sq([2, 3, 0], X, Z, C.b),
-        sq([2, 2, -1], X, Y, C.p), sq([2, 2, 2], X, Y, C.p),
+        sq([2, 2, 0], [0, 0, -1], Y, C.p), sq([2, 2, 1], [0, 0, 1], Y, C.p),
         sq([3, 2, 0], X, Z, C.t), sq([4, 1, 0], Z, Y, C.t),
       ] },
     ]),
@@ -211,8 +211,8 @@ export const ANIMAL_NATURE_MODELS = [
       ] },
       { tr: 'Öne 2 katlı uzun boyun ve sırt dikenlerini çık.', en: 'Raise the 2-story neck and triangular back spikes.', tiles: [
         ...tube(2, 2, 0, C.g), ...tube(2, 3, 0, C.y), sq([2, 4, 0], X, Z, C.g),
-        tri('eskenar', [0, 2, 0.5], [1, 2, 0.5], [0.5, 2 + H_EQ_2D, 0.5], C.o),
-        tri('eskenar', [1, 2, 0.5], [2, 2, 0.5], [1.5, 2 + H_EQ_2D, 0.5], C.r),
+        tri('eskenar', [0, 2, 0], [1, 2, 0], [0.5, 2 + H_EQ_2D, 0], C.o),
+        tri('eskenar', [1, 2, 0], [2, 2, 0], [1.5, 2 + H_EQ_2D, 0], C.r),
       ] },
       { tr: 'Arkaya 4 uzun üçgenle sivri kuyruk tak!', en: 'Attach a 4-tall-triangle pointed tail!', tiles: [
         tri('uzun', [0, 1, 0], [0, 1, 1], [-H_TALL_PYR, 1.5, 0.5], C.g),
@@ -312,8 +312,8 @@ export const ANIMAL_NATURE_MODELS = [
       ...s,
       tiles: [
         ...tube(1, 4, 0, C.t), sq([1, 5, 0], X, Z, C.t),
-        tri('uzun', [0, 4, 0.5], [1, 4, 0.5], [0.5, 4 + H_TALL_2D, 0.5], C.r),
-        tri('uzun', [2, 4, 0.5], [3, 4, 0.5], [2.5, 4 + H_TALL_2D, 0.5], C.r),
+        tri('uzun', [0, 4, 0], [1, 4, 0], [0.5, 4 + H_TALL_2D, 0], C.r),
+        tri('uzun', [2, 4, 0], [3, 4, 0], [2.5, 4 + H_TALL_2D, 0], C.r),
         sq([-1, 2, 0], X, Y, C.o), sq([-1, 3, 0], X, Y, C.y),
         sq([3, 2, 0], X, Y, C.o), sq([3, 3, 0], X, Y, C.y),
       ],
@@ -536,17 +536,15 @@ export const ANIMAL_NATURE_MODELS = [
   M('tavus_kusu', 'Tavus Kuşu', 'Peacock', 2, true,
     'Yarım daire şeklinde açılan uzun üçgen tüyleriyle göz kamaştırır!',
     'Fanning tall triangles create a dazzling peacock tail display!',
-    (() => {
-      const V = polyVerts(8, 0, 0, 0);
-      const fan = [4, 5, 6, 7].map((i) => {
-        const a = V[i], b = V[(i + 1) % 8], mid = mul(add(a, b), 0.5);
-        return tri('uzun', a, b, add(mid, mul(nrm(mid), H_TALL_2D)), PAL[i % PAL.length]);
-      });
-      return [
-        { tr: 'Mavi-turkuaz gövdeyi ve kuyruk yayını diz.', en: 'Lay the turquoise peacock body.', tiles: mosaicGrid(['.T.', 'BGB', '.B.'], {}, [], -1.5, 0) },
-        { tr: 'Üstüne yelpaze gibi açılan uzun üçgen kuyruk tüylerini ekle!', en: 'Fan out tall triangle tail feathers behind the body!', tiles: fan },
-      ];
-    })()),
+    [
+      { tr: 'Mavi-turkuaz gövdeyi ve kuyruk yayını diz.', en: 'Lay the turquoise peacock body.', tiles: mosaicGrid(['.T.', 'BGB', '.B.'], {}, [], -1.5, 0) },
+      { tr: 'Gövde kenarlarına yelpaze gibi açılan 4 uzun üçgen kuyruk tüyü ekle!', en: 'Fan out 4 tall triangle tail feathers along the body edges!', tiles: [
+        tri('uzun', [-1.5, 0, 1], [-0.5, 0, 1], [-1.0, 0, 1 - H_TALL_2D], C.b),
+        tri('uzun', [0.5, 0, 1], [1.5, 0, 1], [1.0, 0, 1 - H_TALL_2D], C.g),
+        tri('uzun', [-1.5, 0, 1], [-1.5, 0, 2], [-1.5 - H_TALL_2D, 0, 1.5], C.p),
+        tri('uzun', [1.5, 0, 1], [1.5, 0, 2], [1.5 + H_TALL_2D, 0, 1.5], C.t),
+      ] },
+    ]),
 
   // 30. Ladybug (36)
   M('ugur_bocegi', 'Uğur Böceği', 'Ladybug', 1, true,

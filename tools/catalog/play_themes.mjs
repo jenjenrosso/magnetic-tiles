@@ -20,12 +20,12 @@ export const PLAY_THEME_MODELS = [
         sq([0, 0, 0], Z, Y, C.b), sq([0, 0, 0], X, Y, C.g), sq([0, 0, 1], X, Y, C.g),
         sq([3, 0, 0], Z, Y, C.b), sq([2, 0, 0], X, Y, C.g), sq([2, 0, 1], X, Y, C.g),
       ] },
-      { tr: 'Üst yolu 3 kareyle birleştir ve iki uca rampaları ekle.', en: 'Span the top road and attach inclined ramps at both ends.', tiles: [
+      { tr: 'Üst yolu 3 kareyle birleştir ve iki uca eğimli çift kare rampa ekle.', en: 'Span the top road and attach two-square sloped ramps at both ends.', tiles: [
         ...floorGrid(0, 1, 0, 3, 1, C.y, C.o),
-        tri('dik', [0, 0, 0], [0, 1, 0], [-1, 0, 0], C.r), tri('dik', [0, 0, 1], [0, 1, 1], [-1, 0, 1], C.r),
-        tri('dik', [3, 0, 0], [3, 1, 0], [4, 0, 0], C.r), tri('dik', [3, 0, 1], [3, 1, 1], [4, 0, 1], C.r),
-        sq([-1, 0, 0], [1 / Math.SQRT2, 1 / Math.SQRT2, 0], Z, C.p),
-        sq([4, 0, 0], [-1 / Math.SQRT2, 1 / Math.SQRT2, 0], Z, C.p),
+        sq([0, 1, 0], [-Math.sqrt(3) / 2, -0.5, 0], Z, C.p),
+        sq([-Math.sqrt(3) / 2, 0.5, 0], [-Math.sqrt(3) / 2, -0.5, 0], Z, C.r),
+        sq([3, 1, 0], [Math.sqrt(3) / 2, -0.5, 0], Z, C.p),
+        sq([3 + Math.sqrt(3) / 2, 0.5, 0], [Math.sqrt(3) / 2, -0.5, 0], Z, C.r),
       ] },
     ]),
 
@@ -65,9 +65,15 @@ export const PLAY_THEME_MODELS = [
     'Play tabletop finger soccer with a ping-pong or paper ball!',
     [
       { tr: '4×2 yeşil çim sahayı yere diz (8 kare).', en: 'Lay a 4×2 green turf pitch (8 squares).', tiles: floorGrid(0, 0, 0, 4, 2, C.g, C.t) },
-      { tr: 'Sol ve sağ kenara 2 kale kutusu ve üst ağ üçgenleri kur.', en: 'Build twin goal boxes at both ends of the field.', tiles: [
-        sq([0, 0, 0.5], Z, Y, C.r), sq([0, 0, 0.5], X, Y, C.r), sq([0, 0, 1.5], X, Y, C.r), sq([0, 1, 0.5], X, Z, C.y),
-        sq([4, 0, 0.5], Z, Y, C.b), sq([3, 0, 0.5], X, Y, C.b), sq([3, 0, 1.5], X, Y, C.b), sq([3, 1, 0.5], X, Z, C.y),
+      { tr: 'Sol ve sağ uçların dışına 2 kale kutusunu ekle.', en: 'Attach twin goal boxes outside both ends of the field.', tiles: [
+        ...floorGrid(-1, 0, 0, 1, 2, C.g),
+        sq([-1, 0, 0], Z, Y, C.r), sq([-1, 0, 1], Z, Y, C.r),
+        sq([-1, 0, 0], X, Y, C.r), sq([-1, 0, 2], X, Y, C.r),
+        sq([-1, 1, 0], X, Z, C.y), sq([-1, 1, 1], X, Z, C.y),
+        ...floorGrid(4, 0, 0, 1, 2, C.g),
+        sq([5, 0, 0], Z, Y, C.b), sq([5, 0, 1], Z, Y, C.b),
+        sq([4, 0, 0], X, Y, C.b), sq([4, 0, 2], X, Y, C.b),
+        sq([4, 1, 0], X, Z, C.y), sq([4, 1, 1], X, Z, C.y),
       ] },
       { tr: 'Kenar reklam panolarını dikerek topun dışarı kaçmasını önle.', en: 'Add sideline boards to keep the ball in play.', tiles: [
         sq([1, 0, 0], X, Y, C.y), sq([2, 0, 0], X, Y, C.o),
@@ -85,10 +91,11 @@ export const PLAY_THEME_MODELS = [
         sq([0, 0, 0], X, Y, C.b), sq([1, 0, 0], X, Y, C.b), sq([2, 0, 0], X, Y, C.b), sq([3, 0, 0], X, Y, C.b),
         sq([0, 0, 1], X, Y, C.b), sq([1, 0, 1], X, Y, C.b), sq([2, 0, 1], X, Y, C.b), sq([3, 0, 1], X, Y, C.b),
       ] },
-      { tr: 'Pistin sonuna 3 sivri üçgen labut dik!', en: 'Set up 3 tall pyramid pins at the end of the lane!', tiles: [
-        ...pyr(4.2, 0, 0, 'uzun', C.r),
-        ...pyr(5.4, 0, -0.5, 'eskenar', C.p),
-        ...pyr(5.4, 0, 0.5, 'eskenar', C.g),
+      { tr: 'Pistin sonuna taban kareleri ve 3 sivri üçgen labut dik!', en: 'Set up the pin deck and 3 tall pyramid pins at the end of the lane!', tiles: [
+        ...floorGrid(5, 0, -1, 1, 3, C.t),
+        ...pyr(5, 0, -1, 'eskenar', C.p),
+        ...pyr(5, 0, 0, 'uzun', C.r),
+        ...pyr(5, 0, 1, 'eskenar', C.g),
       ] },
     ]),
 
@@ -283,8 +290,8 @@ export const PLAY_THEME_MODELS = [
       ] },
       { tr: 'Üstüne 2×1 geniş altın kupa kâsesi ve yan kulpları tak!', en: 'Add the wide golden cup and two side handles!', tiles: [
         ...rectWalls(-0.5, 1, 0, 2, 1, C.y, C.y),
-        tri('dik', [-0.5, 1, 0.5], [-0.5, 2, 0.5], [-1.5, 2, 0.5], C.o),
-        tri('dik', [1.5, 1, 0.5], [1.5, 2, 0.5], [2.5, 2, 0.5], C.o),
+        tri('dik', [-0.5, 1, 0], [-0.5, 2, 0], [-1.5, 2, 0], C.o),
+        tri('dik', [1.5, 1, 0], [1.5, 2, 0], [2.5, 2, 0], C.o),
       ] },
     ]),
 
@@ -347,7 +354,7 @@ export const PLAY_THEME_MODELS = [
         sq([0, 0, 1], X, Y, C.r), sq([1, 0, 1], X, Y, C.r), sq([0, 0, 0], Z, Y, C.y),
       ] },
       { tr: 'Öne kıvrık kızak burunları ve altın süs üçgenleri ekle.', en: 'Add upturned front runners and golden trim!', tiles: [
-        tri('dik', [2, 0, 0], [3, 0, 0], [3, 1, 0], C.y), tri('dik', [2, 0, 1], [3, 0, 1], [3, 1, 1], C.y),
+        tri('dik', [2, 0, 0], [2, 1, 0], [3, 0, 0], C.y), tri('dik', [2, 0, 1], [2, 1, 1], [3, 0, 1], C.y),
         tri('eskenar', [0, 1, 0], [0, 1, 1], [0, 1 + H_EQ_2D, 0.5], C.y),
       ] },
     ]),
@@ -439,11 +446,11 @@ export const PLAY_THEME_MODELS = [
     'A tall waffle cone piled with colorful scoops of ice cream!',
     [
       { tr: 'Alt külahı uzun üçgenle koy, üstüne 2×2 dondurma karelerini diz.', en: 'Place the tall triangle cone and colorful scoops above.', tiles: [
-        tri('uzun', [0.5, 0, 2], [1.5, 0, 2], [1, 0, 2 + H_TALL_2D], C.o),
+        tri('uzun', [0, 0, 2], [1, 0, 2], [0.5, 0, 2 + H_TALL_2D], C.o),
         ...mosaicGrid(['KP', 'YK']),
       ] },
       { tr: 'Tepesine kırmızı kiraz üçgenini kondur!', en: 'Top it off with a bright red cherry triangle!', tiles: [
-        tri('eskenar', [0.5, 0, 0], [1.5, 0, 0], [1, 0, -H_EQ_2D], C.r),
+        tri('eskenar', [0, 0, 0], [1, 0, 0], [0.5, 0, -H_EQ_2D], C.r),
       ] },
     ]),
 
@@ -474,9 +481,9 @@ export const PLAY_THEME_MODELS = [
         tri('uzun', [0, 0, 1], [1, 0, 1], [0.5, 0, 1 + H_TALL_2D], C.g),
         tri('uzun', [1, 0, 1], [2, 0, 1], [1.5, 0, 1 + H_TALL_2D], C.o),
       ] },
-      { tr: 'Aşağıya doğru 3 küçük renkli kuyruk üçgeni ekle!', en: 'Trail 3 colorful bow triangles down the tail!', tiles: [
-        tri('eskenar', [0.5, 0, 3], [1.5, 0, 3], [1, 0, 3 + H_EQ_2D], C.k),
-        tri('eskenar', [0.5, 0, 4], [1.5, 0, 4], [1, 0, 4 + H_EQ_2D], C.t),
+      { tr: 'İki yana rüzgârda uçuşan renkli fiyonk üçgenleri ekle!', en: 'Attach colorful side bow triangles!', tiles: [
+        tri('eskenar', [0, 0, 0], [0, 0, 1], [-H_EQ_2D, 0, 0.5], C.k),
+        tri('eskenar', [2, 0, 0], [2, 0, 1], [2 + H_EQ_2D, 0, 0.5], C.t),
       ] },
     ]),
 ];

@@ -77,11 +77,11 @@ export const VEHICLE_MODELS = [
       { tr: '3 kare taban, yan duvarlar ve güverteyi kur.', en: 'Build the 3-square hull and deck.', tiles: [
         ...floorGrid(0, 0, 0, 3, 1, C.b), ...rectWalls(0, 0, 0, 3, 1, C.r, C.o), ...floorGrid(0, 1, 0, 3, 1, C.g),
       ] },
-      { tr: 'İki uca pruva üçgenleri ve ortaya 2 uzun yelken dik!', en: 'Add bow triangles and raise 2 tall sails on deck!', tiles: [
+      { tr: 'İki uca pruva üçgenleri ve güverte ön/arka kenarlarına 2 uzun yelken dik!', en: 'Add bow triangles and raise 2 tall sails along the deck edges!', tiles: [
         tri('eskenar', [0, 0, 0], [0, 0, 1], [-H_EQ_2D, 0, 0.5], C.o),
         tri('eskenar', [3, 0, 0], [3, 0, 1], [3 + H_EQ_2D, 0, 0.5], C.o),
-        tri('uzun', [0.5, 1, 0.5], [1.5, 1, 0.5], [1, 1 + H_TALL_2D, 0.5], C.y),
-        tri('uzun', [1.5, 1, 0.5], [2.5, 1, 0.5], [2, 1 + H_TALL_2D, 0.5], C.p),
+        tri('uzun', [0, 1, 0], [1, 1, 0], [0.5, 1 + H_TALL_2D, 0], C.y),
+        tri('uzun', [1, 1, 1], [2, 1, 1], [1.5, 1 + H_TALL_2D, 1], C.p),
       ] },
     ]),
 
@@ -152,9 +152,9 @@ export const VEHICLE_MODELS = [
         ...floorGrid(0, 0, 0, 2, 1, C.y), ...rectWalls(0, 0, 0, 2, 1, C.y, C.o),
         ...floorGrid(0, 1, 0, 2, 1, C.y), ...tube(1, 1, 0, C.o), sq([1, 2, 0], X, Z, C.y),
       ] },
-      { tr: 'Öne kepçe kolları (2 dik üçgen) ve kepçe bıçağını tak!', en: 'Attach 2 right-triangle arms and the front blade!', tiles: [
+      { tr: 'Öne kepçe kolları (2 dik üçgen), kepçe tabanı ve dik bıçağını tak!', en: 'Attach 2 right-triangle arms, scoop floor, and upright blade!', tiles: [
         tri('dik', [0, 0, 0], [0, 1, 0], [-1, 0, 0], C.r), tri('dik', [0, 0, 1], [0, 1, 1], [-1, 0, 1], C.r),
-        sq([-1, 0, 0], Y, Z, C.o),
+        sq([-1, 0, 0], X, Z, C.o), sq([-1, 0, 0], Y, Z, C.o),
       ] },
     ]),
 
@@ -223,7 +223,7 @@ export const VEHICLE_MODELS = [
         sq([1, 0, -1], X, Z, C.g), sq([1, 0, 1], X, Z, C.g),
         tri('dik', [1, 0, -1], [2, 0, -1], [1, 0, -2], C.p),
         tri('dik', [1, 0, 2], [2, 0, 2], [1, 0, 3], C.p),
-        tri('dik', [0, 1, 0.5], [1, 1, 0.5], [0, 2, 0.5], C.r),
+        tri('dik', [0, 1, 0], [1, 1, 0], [0, 2, 0], C.r),
       ] },
     ]),
 
@@ -235,24 +235,17 @@ export const VEHICLE_MODELS = [
       { tr: '2 karelik helikopter kabinini kur.', en: 'Build the 2-square helicopter cabin.', tiles: [
         ...floorGrid(0, 0, 0, 2, 1, C.r), ...rectWalls(0, 0, 0, 2, 1, C.r, C.y), ...floorGrid(0, 1, 0, 2, 1, C.r),
       ] },
-      { tr: 'Arkaya 2 karelik ince kuyruk ve dikey kuyruk pervanesi ekle.', en: 'Extend the 2-square tail boom and vertical tail fin.', tiles: [
-        sq([2, 0.5, 0.5], X, [0, 0.5, 0], C.y), sq([3, 0.5, 0.5], X, [0, 0.5, 0], C.y),
-        tri('dik', [3, 1, 0.5], [4, 1, 0.5], [4, 2, 0.5], C.o),
+      { tr: 'Arkaya 2 karelik kuyruk ve dikey kuyruk pervanesi ekle.', en: 'Extend the 2-square tail boom and vertical tail fin along the edge.', tiles: [
+        sq([2, 0, 0], X, Y, C.y), sq([3, 0, 0], X, Y, C.y),
+        tri('dik', [3, 1, 0], [4, 1, 0], [4, 2, 0], C.o),
       ] },
-      { tr: 'Tavana 4 uzun üçgenle dev ana pervaneyi yerleştir!', en: 'Mount 4 tall triangles as the main overhead rotor!', tiles: [
-        tri('uzun', [0.5, 1, 0], [0.5, 1, 1], [0.5 - H_TALL_2D, 1, 0.5], C.b),
-        tri('uzun', [1.5, 1, 0], [1.5, 1, 1], [1.5 + H_TALL_2D, 1, 0.5], C.b),
-        tri('uzun', [0.5, 1, 0], [1.5, 1, 0], [1, 1, -H_TALL_2D], C.t),
-        tri('uzun', [0.5, 1, 1], [1.5, 1, 1], [1, 1, 1 + H_TALL_2D], C.t),
+      { tr: 'Tavanın dış kenarlarına 4 uzun üçgenle dev ana pervaneyi yerleştir!', en: 'Mount 4 tall triangles along the outer roof edges as rotor blades!', tiles: [
+        tri('uzun', [0, 1, 0], [0, 1, 1], [-H_TALL_2D, 1, 0.5], C.b),
+        tri('uzun', [2, 1, 0], [2, 1, 1], [2 + H_TALL_2D, 1, 0.5], C.b),
+        tri('uzun', [0, 1, 0], [1, 1, 0], [0.5, 1, -H_TALL_2D], C.t),
+        tri('uzun', [1, 1, 1], [2, 1, 1], [1.5, 1, 1 + H_TALL_2D], C.t),
       ] },
-    ].map((s, idx) => idx === 1 ? {
-      ...s,
-      // Keep exact 1x1 squares for tail boom
-      tiles: [
-        sq([2, 0, 0.5], X, Y, C.y), sq([3, 0, 0.5], X, Y, C.y),
-        tri('dik', [3, 1, 0.5], [4, 1, 0.5], [4, 2, 0.5], C.o),
-      ],
-    } : s)),
+    ]),
 
   // 16. Biplane (72)
   M('biplan', 'Çift Kanatlı Klasik Uçak', 'Classic Biplane', 2, false,
@@ -269,7 +262,7 @@ export const VEHICLE_MODELS = [
       ] },
       { tr: 'Üst kanadı (5 kare) ve kuyruk yüzgecini yerleştir!', en: 'Place the full upper wing span and tail fin!', tiles: [
         sq([1, 1, -2], X, Z, C.y), sq([1, 1, -1], X, Z, C.y), sq([1, 1, 1], X, Z, C.y), sq([1, 1, 2], X, Z, C.y),
-        tri('dik', [0, 1, 0.5], [1, 1, 0.5], [0, 2, 0.5], C.r),
+        tri('dik', [0, 1, 0], [1, 1, 0], [0, 2, 0], C.r),
       ] },
     ]),
 
@@ -317,8 +310,8 @@ export const VEHICLE_MODELS = [
       { tr: 'Merkez uydu küpünü kur (6 kare).', en: 'Build the central cube body (6 squares).', tiles: [
         sq([0, 0, 0], X, Z, C.y), ...tube(0, 0, 0, C.o), sq([0, 1, 0], X, Z, C.y),
       ] },
-      { tr: 'Sol ve sağa 3\'er mavi kare güneş paneli uzat.', en: 'Extend 3-square blue solar wings on both sides.', tiles: [
-        ...floorGrid(-3, 0.5, 0, 3, 1, C.b, C.t), ...floorGrid(1, 0.5, 0, 3, 1, C.b, C.t),
+      { tr: 'Üst kenardan sol ve sağa 3\'er mavi kare güneş paneli uzat.', en: 'Extend 3-square blue solar wings from the top edges on both sides.', tiles: [
+        ...floorGrid(-3, 1, 0, 3, 1, C.b, C.t), ...floorGrid(1, 1, 0, 3, 1, C.b, C.t),
       ] },
       { tr: 'Üstüne 4 eşkenar üçgenle iletişim antenini tak!', en: 'Mount a 4-triangle communications dish on top!', tiles: pyr(0, 1, 0, 'eskenar', C.p) },
     ]),
@@ -381,7 +374,7 @@ export const VEHICLE_MODELS = [
         sq([0, 0, -1], X, Z, C.b), sq([1, 0, -1], X, Z, C.b), sq([0, 0, -2], X, Z, C.p),
         sq([0, 0, 1], X, Z, C.b), sq([1, 0, 1], X, Z, C.b), sq([0, 0, 2], X, Z, C.p),
         tri('dik', [1, 0, -1], [2, 0, -1], [1, 0, -2], C.r), tri('dik', [1, 0, 2], [2, 0, 2], [1, 0, 3], C.r),
-        sq([0, 1, 0.5], X, Y, C.r), tri('dik', [0, 2, 0.5], [1, 2, 0.5], [0, 3, 0.5], C.y),
+        sq([0, 1, 0], X, Y, C.r), tri('dik', [0, 2, 0], [1, 2, 0], [0, 3, 0], C.y),
       ] },
     ]),
 
@@ -418,11 +411,11 @@ export const VEHICLE_MODELS = [
         tri('eskenar', [0, 0, 0], [0, 1, 0], [-H_EQ_PYR, 0.5, 0.5], C.y),
         tri('eskenar', [0, 0, 1], [0, 1, 1], [-H_EQ_PYR, 0.5, 0.5], C.y),
       ] },
-      { tr: 'Güverteye 4 uzun üçgenle çift direkli yelkenleri dik!', en: 'Raise 4 tall triangles as twin sails!', tiles: [
-        tri('uzun', [0.2, 1, 0.5], [1.2, 1, 0.5], [0.7, 1 + H_TALL_2D, 0.5], C.b),
-        tri('uzun', [1.2, 1, 0.5], [2.2, 1, 0.5], [1.7, 1 + H_TALL_2D, 0.5], C.g),
-        tri('uzun', [0.7, 1, 0], [0.7, 1, 1], [0.7, 1 + H_TALL_2D, 0.5], C.y),
-        tri('uzun', [1.7, 1, 0], [1.7, 1, 1], [1.7, 1 + H_TALL_2D, 0.5], C.r),
+      { tr: 'Güverte ön ve arka kenarlarına 4 uzun üçgenle çift direkli yelkenleri dik!', en: 'Raise 4 tall sails along the front and back deck edges!', tiles: [
+        tri('uzun', [0, 1, 0], [1, 1, 0], [0.5, 1 + H_TALL_2D, 0], C.b),
+        tri('uzun', [1, 1, 0], [2, 1, 0], [1.5, 1 + H_TALL_2D, 0], C.g),
+        tri('uzun', [0, 1, 1], [1, 1, 1], [0.5, 1 + H_TALL_2D, 1], C.y),
+        tri('uzun', [1, 1, 1], [2, 1, 1], [1.5, 1 + H_TALL_2D, 1], C.r),
       ] },
     ]),
 
@@ -439,7 +432,7 @@ export const VEHICLE_MODELS = [
         tri('eskenar', [5, 1, 0], [5, 1, 1], [5 + H_EQ_PYR, 0.5, 0.5], C.y),
         tri('eskenar', [5, 0, 0], [5, 1, 0], [5 + H_EQ_PYR, 0.5, 0.5], C.o),
         tri('eskenar', [5, 0, 1], [5, 1, 1], [5 + H_EQ_PYR, 0.5, 0.5], C.o),
-        sq([0, 1, 0.5], X, Y, C.r), tri('dik', [0, 2, 0.5], [1, 2, 0.5], [0, 3, 0.5], C.r),
+        sq([0, 1, 0], X, Y, C.r), tri('dik', [0, 2, 0], [1, 2, 0], [0, 3, 0], C.r),
       ] },
       { tr: 'İki yana 3\'er karelik dev kanatlar ve kuyruk kanatları uzat!', en: 'Extend 3-square wings and horizontal tailplanes!', tiles: [
         sq([2, 0, -1], X, Z, C.g), sq([2, 0, -2], X, Z, C.g), sq([2, 0, -3], X, Z, C.t),
@@ -505,10 +498,10 @@ export const VEHICLE_MODELS = [
       { tr: 'Sağ arka kenara 3 katlı radar kontrol adasını çık.', en: 'Raise the 3-story island control tower on the starboard side.', tiles: [
         ...tube(4, 1, 0, C.p), ...tube(4, 2, 0, C.y), ...tube(4, 3, 0, C.r), ...pyr(4, 4, 0, 'uzun', C.o),
       ] },
-      { tr: 'Pruva rampa üçgenlerini ve pist üstüne 2 mini jet ekle!', en: 'Add ski-jump bow triangles and 2 mini deck jets!', tiles: [
-        tri('dik', [0, 1, 0], [0, 2, 0], [-1, 1, 0], C.y), tri('dik', [0, 1, 2], [0, 2, 2], [-1, 1, 2], C.y),
-        tri('eskenar', [1, 1, 0.5], [1, 1, 1.5], [0.134, 1, 1], C.r),
-        tri('eskenar', [2.5, 1, 0.5], [2.5, 1, 1.5], [1.634, 1, 1], C.o),
+      { tr: 'Pruva rampa üçgenlerini ve güverte kenarına 2 uçak kuyruğu ekle!', en: 'Add ski-jump bow brackets and 2 upright jet fins on the deck edge!', tiles: [
+        tri('dik', [0, 0, 0], [0, 1, 0], [-1, 1, 0], C.y), tri('dik', [0, 0, 2], [0, 1, 2], [-1, 1, 2], C.y),
+        tri('eskenar', [1, 1, 2], [2, 1, 2], [1.5, 1 + H_EQ_2D, 2], C.r),
+        tri('eskenar', [2, 1, 2], [3, 1, 2], [2.5, 1 + H_EQ_2D, 2], C.o),
       ] },
     ]),
 
@@ -519,8 +512,8 @@ export const VEHICLE_MODELS = [
     [
       { tr: '4×2 fırlatma platformunu ser.', en: 'Lay the 4×2 launchpad foundation.', tiles: floorGrid(0, 0, 0, 4, 2, C.p, C.b) },
       { tr: 'Sol tarafa 4 katlı servis kulesini (gantry) kur.', en: 'Build the 4-story gantry tower on the left.', tiles: [
-        ...tube(0, 0, 0.5, C.r), ...tube(0, 1, 0.5, C.o), ...tube(0, 2, 0.5, C.r), ...tube(0, 3, 0.5, C.o),
-        sq([1, 3, 0.5], X, Z, C.y),
+        ...tube(0, 0, 0, C.r), ...tube(0, 1, 0, C.o), ...tube(0, 2, 0, C.r), ...tube(0, 3, 0, C.o),
+        sq([1, 3, 0], X, Z, C.y),
       ] },
       { tr: 'Sağ tarafa 2×2 kademeli dev roketi yükselt.', en: 'Build the multi-stage mega rocket on the right.', tiles: [
         ...rectWalls(2, 0, 0, 2, 2, C.b, C.t), ...floorGrid(2, 1, 0, 2, 2, C.y),
